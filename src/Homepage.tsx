@@ -271,6 +271,10 @@ const Homepage = () => {
               </div>
             ))}
           </div>
+          <p className="home-soon">
+            <strong>Coming soon:</strong> FirstRun, a running app that coaches beginners to their first 5K, and TellBill, an
+            expense tracker you simply talk to. Both are built but not shipped yet.
+          </p>
           <Link className="home-more" to="/projects">Research code and other projects →</Link>
         </section>
 

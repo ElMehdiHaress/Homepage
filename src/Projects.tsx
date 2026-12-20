@@ -7,6 +7,8 @@ import resuspensionImg from './assets/projects/resuspension.jpg';
 import mazeImg from './assets/projects/maze-of-might.jpg';
 import hanaImg from './assets/projects/hana-bella-spa.jpg';
 import nerdImg from './assets/projects/nerduncover.jpg';
+import firstRunImg from './assets/projects/firstrun.jpg';
+import tellBillImg from './assets/projects/tellbill.jpg';
 
 interface ProjectCard {
   title: string;
@@ -73,6 +75,22 @@ const builtProjects: ProjectCard[] = [
     imageAlt: 'NerdUncover feature graphic',
     links: [{ label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.elmehdiharess.nerduncover' }],
   },
+  {
+    title: 'FirstRun',
+    when: 'Coming soon',
+    text: 'Running app for beginners: a progressive walk–run plan up to a first 5K, adapted to your level, with voice coaching in your ear during each session. Not shipped yet.',
+    skills: ['React Native', 'Expo', 'Firebase', 'Audio', 'Mobile'],
+    image: firstRunImg,
+    imageAlt: 'FirstRun app icon: a runner under an arc',
+  },
+  {
+    title: 'TellBill',
+    when: 'Coming soon',
+    text: 'Expense tracker you talk to: say what you spent, speech recognition and a language model turn it into a categorised expense. Shared household budgets, in English and French. Not shipped yet.',
+    skills: ['React Native', 'Expo', 'Firebase', 'OpenAI API', 'Mobile'],
+    image: tellBillImg,
+    imageAlt: 'TellBill app icon: a microphone with a dollar sign',
+  },
 ];
 
 const code = [
@@ -134,7 +152,7 @@ const Card = ({ p }: { p: ProjectCard }) => (
     <img className="pg-card-img" src={p.image} alt={p.imageAlt} loading="lazy" />
     <div className="pg-card-top">
       <h3>{p.title}</h3>
-      <span className="pg-tag muted">{p.when}</span>
+      <span className={`pg-tag ${p.when === 'Coming soon' ? 'soon' : 'muted'}`}>{p.when}</span>
     </div>
     <p>{p.text}</p>
     <div className="pg-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
